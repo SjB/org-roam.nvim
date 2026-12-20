@@ -63,8 +63,8 @@ local default_config = {
     modes = {
         { name = "trace", hl = "Comment" },
         { name = "debug", hl = "Comment" },
-        { name = "info", hl = "None" },
-        { name = "warn", hl = "WarningMsg" },
+        { name = "info",  hl = "None" },
+        { name = "warn",  hl = "WarningMsg" },
         { name = "error", hl = "ErrorMsg" },
         { name = "fatal", hl = "ErrorMsg" },
     },
@@ -100,7 +100,7 @@ local function make_internal_logger(config)
     config = vim.tbl_deep_extend("force", default_config, config)
 
     ---@type string|nil
-    local outfile = vim.F.if_nil(
+    local outfile = vim.nonnil(
         config.outfile,
         vim.fs.joinpath(vim.api.nvim_call_function("stdpath", { "cache" }), config.plugin .. ".log")
     )
