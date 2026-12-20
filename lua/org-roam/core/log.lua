@@ -14,6 +14,8 @@ if p_debug == vim.NIL then
     p_debug = false
 end
 
+local if_nil = vim.fn.has("nvim-0.13") == 1 and vim.nonnil or vim.F.if_nil
+
 -- User configuration section
 ---@class org-roam.core.log.Config
 local default_config = {
@@ -100,7 +102,7 @@ local function make_internal_logger(config)
     config = vim.tbl_deep_extend("force", default_config, config)
 
     ---@type string|nil
-    local outfile = vim.nonnil(
+    local outfile = if_nil(
         config.outfile,
         vim.fs.joinpath(vim.api.nvim_call_function("stdpath", { "cache" }), config.plugin .. ".log")
     )
